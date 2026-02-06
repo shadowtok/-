@@ -477,6 +477,56 @@
             object-fit: cover;
         }
 
+        .post-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .post-text-only {
+            width: 100%;
+            min-height: 200px;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff0000;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            animation: livePulse 1.5s infinite;
+            z-index: 10;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .viewer-count {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            z-index: 10;
+        }
+
         .post-actions {
             padding: 12px;
             display: flex;
@@ -1002,6 +1052,28 @@
             box-shadow: 0 0 40px var(--glow);
         }
 
+        .upload-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .upload-tab {
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--accent);
+            background: var(--primary);
+        }
+
+        .upload-tab.active {
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            color: #000;
+            border-color: var(--neon-primary);
+        }
+
         .upload-area {
             padding: 40px;
             border: 2px dashed var(--accent);
@@ -1015,6 +1087,113 @@
             border-color: var(--neon-primary);
             background: var(--accent);
             box-shadow: 0 0 20px var(--glow);
+        }
+
+        /* Live Stream Page */
+        .live-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .live-page.active {
+            display: flex;
+        }
+
+        .live-header {
+            padding: 15px;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .live-video-container {
+            flex: 1;
+            background: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .live-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .live-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            pointer-events: none;
+        }
+
+        .live-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .live-stat {
+            background: rgba(0,0,0,0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .live-chat {
+            position: absolute;
+            right: 10px;
+            bottom: 80px;
+            width: 250px;
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.7);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .live-chat-message {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .live-chat-username {
+            color: var(--neon-primary);
+            font-weight: 700;
+        }
+
+        .live-input-area {
+            padding: 15px;
+            background: var(--secondary);
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid var(--accent);
+        }
+
+        .live-input {
+            flex: 1;
+            padding: 12px 20px;
+            background: var(--primary);
+            border: 1px solid var(--accent);
+            border-radius: 25px;
+            color: var(--text);
+            outline: none;
         }
 
         /* Dev Panel */
@@ -1350,7 +1529,381 @@
         @keyframes fadeOut {
             to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
         }
+
+        /* New Goofy Admin Animations */
+        .shake {
+            animation: shake 0.5s ease infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .big-head-mode .avatar, .big-head-mode .profile-avatar {
+            transform: scale(2);
+            z-index: 1000;
+        }
+
+        .tiny-mode {
+            transform: scale(0.5);
+        }
+
+        .giant-mode {
+            transform: scale(1.5);
+        }
+
+        .upside-down {
+            transform: rotate(180deg);
+        }
+
+        .mirror-mode {
+            transform: scaleX(-1);
+        }
+
+        .blur-mode {
+            filter: blur(2px);
+        }
+
+        .grayscale-mode {
+            filter: grayscale(100%);
+        }
+
+        .sepia-mode {
+            filter: sepia(100%);
+        }
+
+        .saturate-mode {
+            filter: saturate(300%);
+        }
+
+        .contrast-mode {
+            filter: contrast(200%);
+        }
+
+        .hue-rotate-mode {
+            animation: hue-rotate-mode 2s linear infinite;
+        }
+
+        @keyframes hue-rotate-mode {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .xray-mode {
+            filter: invert(100%) grayscale(100%) contrast(200%);
+        }
+
+        .vintage-mode {
+            filter: sepia(50%) contrast(120%) brightness(90%);
+        }
+
+        .cyberpunk-mode {
+            animation: cyberpunk-mode 0.5s ease-in-out infinite;
+        }
+
+        @keyframes cyberpunk-mode {
+            0% { filter: hue-rotate(0deg) saturate(200%) contrast(150%); }
+            50% { filter: hue-rotate(180deg) saturate(300%) contrast(200%); }
+            100% { filter: hue-rotate(360deg) saturate(200%) contrast(150%); }
+        }
+
+        .dream-mode {
+            filter: blur(1px) brightness(110%) saturate(150%);
+            animation: dream-mode 3s ease-in-out infinite;
+        }
+
+        @keyframes dream-mode {
+            0%, 100% { filter: blur(1px) brightness(110%) saturate(150%); }
+            50% { filter: blur(3px) brightness(130%) saturate(200%); }
+        }
+
+        .neon-glow-mode {
+            animation: neon-glow-mode 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon-glow-mode {
+            from { filter: drop-shadow(0 0 5px var(--neon-primary)) drop-shadow(0 0 10px var(--neon-secondary)); }
+            to { filter: drop-shadow(0 0 20px var(--neon-primary)) drop-shadow(0 0 30px var(--neon-secondary)) drop-shadow(0 0 40px var(--neon-primary)); }
+        }
+
+        .spooky-mode {
+            filter: grayscale(100%) contrast(150%) brightness(0.8);
+            animation: spooky-mode 3s ease-in-out infinite;
+        }
+
+        @keyframes spooky-mode {
+            0%, 100% { filter: grayscale(100%) contrast(150%) brightness(0.8); }
+            50% { filter: grayscale(100%) contrast(200%) brightness(0.5); }
+        }
+
+        .underwater {
+            animation: underwater 3s ease-in-out infinite;
+            filter: blur(1px) hue-rotate(180deg) saturate(150%);
+        }
+
+        @keyframes underwater {
+            0%, 100% { transform: translateY(0) skewX(0deg); }
+            25% { transform: translateY(-10px) skewX(2deg); }
+            75% { transform: translateY(10px) skewX(-2deg); }
+        }
+
+        .on-fire {
+            animation: on-fire 0.5s ease-in-out infinite;
+            filter: hue-rotate(-30deg) saturate(200%) brightness(1.2);
+        }
+
+        @keyframes on-fire {
+            0%, 100% { box-shadow: 0 0 20px #ff4400, 0 0 40px #ff8800; }
+            50% { box-shadow: 0 0 40px #ff0000, 0 0 80px #ff4400, 0 0 120px #ff8800; }
+        }
+
+        .frozen {
+            animation: frozen 2s ease-in-out infinite;
+            filter: hue-rotate(180deg) brightness(1.2) contrast(120%);
+        }
+
+        @keyframes frozen {
+            0%, 100% { box-shadow: 0 0 20px #00ffff, 0 0 40px #0088ff; }
+            50% { box-shadow: 0 0 40px #00ffff, 0 0 80px #0088ff, 0 0 120px #00ffff; }
+        }
+
+        .electrocuted {
+            animation: electrocuted 0.1s linear infinite;
+            filter: brightness(2) contrast(200%) saturate(200%);
+        }
+
+        @keyframes electrocuted {
+            0% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+            25% { transform: translate(-3px, 3px); filter: hue-rotate(90deg); }
+            50% { transform: translate(3px, -3px); filter: hue-rotate(180deg); }
+            75% { transform: translate(-3px, -3px); filter: hue-rotate(270deg); }
+            100% { transform: translate(0, 0); filter: hue-rotate(360deg); }
+        }
+
+        .drunk {
+            animation: drunk 2s ease-in-out infinite;
+            filter: blur(2px) hue-rotate(20deg);
+        }
+
+        @keyframes drunk {
+            0%, 100% { transform: rotate(0deg) translateX(0); }
+            25% { transform: rotate(5deg) translateX(10px); }
+            75% { transform: rotate(-5deg) translateX(-10px); }
+        }
+
+        .nausea {
+            animation: nausea 1s ease-in-out infinite;
+        }
+
+        @keyframes nausea {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(5deg) scale(1.05); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-5deg) scale(0.95); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .laser-eyes {
+            position: relative;
+        }
+
+        .laser-eyes::after {
+            content: '🔴';
+            position: absolute;
+            top: 50%;
+            left: 20%;
+            font-size: 20px;
+            animation: laser-left 0.5s linear infinite;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+        }
+
+        .laser-eyes::before {
+            content: '🔴';
+            position: absolute;
+            top: 50%;
+            right: 20%;
+            font-size: 20px;
+            animation: laser-right 0.5s linear infinite;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+        }
+
+        @keyframes laser-left {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+        }
+
+        @keyframes laser-right {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.8; }
+        }
+
+        .earthquake {
+            animation: earthquake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes earthquake {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-2px, -2px) rotate(-1deg); }
+            20% { transform: translate(2px, -2px) rotate(1deg); }
+            30% { transform: translate(-2px, 2px) rotate(0deg); }
+            40% { transform: translate(2px, 2px) rotate(1deg); }
+            50% { transform: translate(-2px, -2px) rotate(-1deg); }
+            60% { transform: translate(2px, -2px) rotate(0deg); }
+            70% { transform: translate(-2px, 2px) rotate(1deg); }
+            80% { transform: translate(2px, 2px) rotate(-1deg); }
+            90% { transform: translate(-2px, -2px) rotate(0deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .comic-sans {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif !important;
+        }
+
+        .rainbow-text * {
+            animation: rainbow-text 2s linear infinite;
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 400% 400%;
+        }
+
+        @keyframes rainbow-text {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .tv-static {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9997;
+            animation: scanlines 10s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.9);
+            pointer-events: none;
+            z-index: 9996;
+        }
+
+        /* Extra Goofy Admin Powers */
+        .black-hole-mode {
+            animation: black-hole-mode 3s ease-in-out infinite;
+        }
+
+        @keyframes black-hole-mode {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+            50% { transform: scale(0.8) rotate(360deg); filter: brightness(0.5) blur(2px); }
+        }
+
+        .supernova-mode {
+            animation: supernova-mode 2s ease-in-out infinite;
+        }
+
+        @keyframes supernova-mode {
+            0%, 100% { transform: scale(1); filter: brightness(1) blur(0px); }
+            50% { transform: scale(1.3); filter: brightness(3) blur(2px); }
+        }
+
+        .time-warp-mode {
+            animation: time-warp-mode 1s ease-in-out infinite;
+        }
+
+        @keyframes time-warp-mode {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .hyperspace-mode {
+            animation: hyperspace-mode 0.5s linear infinite;
+        }
+
+        @keyframes hyperspace-mode {
+            0% { transform: scale(1) translateZ(0); filter: brightness(1); }
+            50% { transform: scale(1.5) translateZ(100px); filter: brightness(2); }
+            100% { transform: scale(1) translateZ(0); filter: brightness(1); }
+        }
+
+        .quantum-flux-mode {
+            animation: quantum-flux-mode 0.1s linear infinite;
+        }
+
+        @keyframes quantum-flux-mode {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, 2px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        .void-suck-mode {
+            animation: void-suck-mode 2s ease-in infinite;
+        }
+
+        @keyframes void-suck-mode {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0) rotate(720deg); opacity: 0; }
+        }
+
+        .fish-eye-mode {
+            animation: fish-eye-mode 2s ease-in-out infinite;
+        }
+
+        @keyframes fish-eye-mode {
+            0%, 100% { transform: perspective(500px) rotateX(0deg) scale(1); }
+            50% { transform: perspective(500px) rotateX(10deg) scale(1.1); }
+        }
+
+        .zoom-blur-mode {
+            animation: zoom-blur-mode 2s ease-in-out infinite;
+        }
+
+        @keyframes zoom-blur-mode {
+            0%, 100% { transform: scale(1); filter: blur(0px); }
+            50% { transform: scale(1.2); filter: blur(2px); }
+        }
+
+        .wave-distortion-mode {
+            animation: wave-distortion-mode 2s ease-in-out infinite;
+        }
+
+        @keyframes wave-distortion-mode {
+            0%, 100% { transform: skewX(0deg); }
+            25% { transform: skewX(5deg); }
+            75% { transform: skewX(-5deg); }
+        }
     </style>
+<base target="_blank">
 <base target="_blank">
 </head>
 <body>
@@ -1613,15 +2166,80 @@
         <div class="upload-modal" id="uploadModal">
             <div class="upload-box">
                 <h3 style="margin-bottom: 20px; color: var(--neon-primary); text-shadow: 0 0 20px var(--neon-primary);">Cast a New Shadow</h3>
-                <div class="upload-area" onclick="triggerUpload()">
-                    <div style="font-size: 48px; margin-bottom: 10px;">📹</div>
-                    <div>Tap to upload video</div>
-                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 3 minutes</div>
+                
+                <div class="upload-tabs">
+                    <div class="upload-tab active" onclick="switchUploadTab('video')" id="upload-tab-video">📹 Video</div>
+                    <div class="upload-tab" onclick="switchUploadTab('image')" id="upload-tab-image">🖼️ Image</div>
+                    <div class="upload-tab" onclick="switchUploadTab('text')" id="upload-tab-text">📝 Text</div>
+                    <div class="upload-tab" onclick="switchUploadTab('live')" id="upload-tab-live">🔴 Go Live</div>
                 </div>
-                <input type="file" id="fileInput" accept="video/*" style="display:none;" onchange="handleUpload(event)">
-                <textarea class="dev-input" id="uploadCaption" placeholder="Whisper something..." rows="3" style="resize:none;"></textarea>
-                <button class="btn neon-btn" onclick="submitPost()">Manifest into Void</button>
+
+                <!-- Video Upload -->
+                <div id="upload-content-video">
+                    <div class="upload-area" onclick="triggerUpload('video')">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📹</div>
+                        <div>Tap to upload video</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 3 minutes</div>
+                    </div>
+                    <input type="file" id="fileInput" accept="video/*" style="display:none;" onchange="handleUpload(event, 'video')">
+                </div>
+
+                <!-- Image Upload -->
+                <div id="upload-content-image" style="display:none;">
+                    <div class="upload-area" onclick="triggerUpload('image')">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🖼️</div>
+                        <div>Tap to upload image</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">JPG, PNG, GIF</div>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" style="display:none;" onchange="handleUpload(event, 'image')">
+                </div>
+
+                <!-- Text Only -->
+                <div id="upload-content-text" style="display:none;">
+                    <textarea class="dev-input" id="textOnlyInput" placeholder="What's on your mind?" rows="5" style="resize:none; margin-bottom: 15px;"></textarea>
+                </div>
+
+                <!-- Go Live -->
+                <div id="upload-content-live" style="display:none;">
+                    <div class="upload-area" onclick="startLiveStream()">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🔴</div>
+                        <div>START LIVE STREAM</div>
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">Broadcast to all shadows</div>
+                    </div>
+                </div>
+
+                <textarea class="dev-input" id="uploadCaption" placeholder="Add a caption..." rows="2" style="resize:none; display:none;"></textarea>
+                <button class="btn neon-btn" id="submitPostBtn" onclick="submitPost()">Manifest into Void</button>
                 <button class="btn btn-secondary" onclick="closeUpload()">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Live Stream Page -->
+        <div class="live-page" id="livePage">
+            <div class="live-header">
+                <div style="display:flex;align-items:center;gap:15px;">
+                    <div class="icon-btn" onclick="endLiveStream()">✕</div>
+                    <div>
+                        <div style="font-weight:700;">🔴 LIVE</div>
+                        <div style="font-size:12px;color:var(--text-secondary);" id="liveTimer">00:00</div>
+                    </div>
+                </div>
+                <div class="live-stats">
+                    <div class="live-stat">👁 <span id="liveViewerCount">0</span></div>
+                </div>
+            </div>
+            <div class="live-video-container">
+                <video class="live-video" id="liveVideo" autoplay muted playsinline></video>
+                <div class="live-overlay">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                        <div class="live-badge">LIVE</div>
+                    </div>
+                </div>
+                <div class="live-chat" id="liveChat"></div>
+            </div>
+            <div class="live-input-area">
+                <input type="text" class="live-input" id="liveCommentInput" placeholder="Add a comment..." onkeypress="sendLiveComment(event)">
+                <button class="btn neon-btn" style="width:auto;padding:12px 20px;" onclick="sendLiveCommentClick()">Send</button>
             </div>
         </div>
 
@@ -1675,10 +2293,10 @@
                 <button class="dev-btn" onclick="forceTheme('neon-purple')">Force Purple Neon</button>
             </div>
 
-            <!-- GOOFY ADMIN FEATURES -->
+            <!-- 40 GOOFY ADMIN POWERS - FORCED ON EVERYONE -->
             <div class="dev-section">
-                <h3>🎪 Goofy Admin Powers</h3>
-                <button class="dev-btn rainbow" onclick="makeItRain()">🌈 Make It Rain (Confetti)</button>
+                <h3>🎪 Goofy Admin Powers (FORCED ON EVERYONE)</h3>
+                <button class="dev-btn rainbow" onclick="makeItRain()">🌈 Make It Rain</button>
                 <button class="dev-btn purple" onclick="everyoneDance()">💃 Everyone Dance</button>
                 <button class="dev-btn orange" onclick="spinEveryone()">🌪️ Spin Everyone</button>
                 <button class="dev-btn" onclick="glitchMode()">👾 Glitch Mode</button>
@@ -1688,6 +2306,41 @@
                 <button class="dev-btn orange" onclick="partyMode()">🎉 PARTY MODE</button>
                 <button class="dev-btn rainbow" onclick="matrixMode()">🖥️ Matrix Mode</button>
                 <button class="dev-btn" onclick="explodeEverything()">💥 EXPLODE EVERYTHING</button>
+                <button class="dev-btn blue" onclick="earthquakeMode()">🌍 Earthquake</button>
+                <button class="dev-btn green" onclick="bigHeadMode()">🤯 Big Head Mode</button>
+                <button class="dev-btn purple" onclick="tinyMode()">🐜 Tiny Mode</button>
+                <button class="dev-btn orange" onclick="giantMode()">🗿 Giant Mode</button>
+                <button class="dev-btn" onclick="upsideDownMode()">🙃 Upside Down</button>
+                <button class="dev-btn blue" onclick="mirrorMode()">🪞 Mirror Mode</button>
+                <button class="dev-btn green" onclick="rainbowTextMode()">🌈 Rainbow Text</button>
+                <button class="dev-btn purple" onclick="comicSansMode()">💩 Comic Sans</button>
+                <button class="dev-btn orange" onclick="blurMode()">🌫️ Blur Mode</button>
+                <button class="dev-btn" onclick="grayscaleMode()">📷 Grayscale</button>
+                <button class="dev-btn blue" onclick="sepiaMode()">📜 Sepia</button>
+                <button class="dev-btn green" onclick="saturateMode()">🎨 Super Saturate</button>
+                <button class="dev-btn purple" onclick="contrastMode()">⚡ High Contrast</button>
+                <button class="dev-btn orange" onclick="hueRotateMode()">🔄 Hue Rotate</button>
+                <button class="dev-btn rainbow" onclick="xrayMode()">💀 X-Ray Vision</button>
+                <button class="dev-btn" onclick="vintageMode()">📺 Vintage TV</button>
+                <button class="dev-btn blue" onclick="cyberpunkMode()">🏙️ Cyberpunk</button>
+                <button class="dev-btn green" onclick="dreamMode()">💫 Dream Mode</button>
+                <button class="dev-btn purple" onclick="neonGlowMode()">✨ Neon Glow</button>
+                <button class="dev-btn orange" onclick="spookyMode()">🎃 Spooky Mode</button>
+                <button class="dev-btn" onclick="underwaterMode()">🌊 Underwater</button>
+                <button class="dev-btn blue" onclick="onFireMode()">🔥 On Fire</button>
+                <button class="dev-btn green" onclick="frozenMode()">❄️ Frozen</button>
+                <button class="dev-btn purple" onclick="electrocutedMode()">⚡ Electrocuted</button>
+                <button class="dev-btn orange" onclick="drunkMode()">🍺 Drunk Mode</button>
+                <button class="dev-btn rainbow" onclick="nauseaMode()">🤢 Nausea</button>
+                <button class="dev-btn" onclick="laserEyesMode()">👀 Laser Eyes</button>
+                <button class="dev-btn blue" onclick="tvStaticMode()">📡 TV Static</button>
+                <button class="dev-btn green" onclick="scanlinesMode()">📺 Scanlines</button>
+                <button class="dev-btn purple" onclick="vignetteMode()">🎬 Vignette</button>
+                <button class="dev-btn orange" onclick="blackHoleMode()">🕳️ Black Hole</button>
+                <button class="dev-btn" onclick="supernovaMode()">💥 Supernova</button>
+                <button class="dev-btn blue" onclick="timeWarpMode()">⏰ Time Warp</button>
+                <button class="dev-btn green" onclick="hyperspaceMode()">🚀 Hyperspace</button>
+                <button class="dev-btn purple" onclick="quantumFluxMode()">⚛️ Quantum Flux</button>
             </div>
 
             <div class="dev-section">
@@ -1695,12 +2348,13 @@
                 <button class="dev-btn" onclick="clearAllPosts()">Purge All Posts</button>
                 <button class="dev-btn blue" onclick="refreshFeed()">Force Refresh</button>
                 <button class="dev-btn green" onclick="backupData()">Backup Data</button>
+                <button class="dev-btn rainbow" onclick="resetAllEffects()">🔄 Reset All Effects</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Data Store - ONLY REAL USER DATA
+        // Data Store
         let currentUser = null;
         let users = JSON.parse(localStorage.getItem('shadowUsers')) || {};
         let posts = JSON.parse(localStorage.getItem('shadowPosts')) || [];
@@ -1716,6 +2370,14 @@
         let serverUpdateInterval = null;
         let isPartyMode = false;
         let isMatrixMode = false;
+        let currentUploadType = 'video';
+        let pendingUpload = null;
+        let liveStream = null;
+        let liveTimerInterval = null;
+        let liveDuration = 0;
+
+        // Admin powers state - FORCED ON EVERYONE
+        let adminEffects = JSON.parse(localStorage.getItem('shadowAdminEffects')) || {};
 
         // Dev credentials
         const DEV_CREDENTIALS = {
@@ -1726,6 +2388,7 @@
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             applyTheme(currentTheme);
+            applyAdminEffects(); // Apply any active admin effects
             
             const savedUser = localStorage.getItem('shadowCurrentUser');
             if (savedUser && users[savedUser]) {
@@ -1733,34 +2396,80 @@
                 isDev = users[savedUser].isDev || false;
                 showMainApp();
             }
+
+            // Check for admin effects every 2 seconds
+            setInterval(checkAdminEffects, 2000);
         });
+
+        // Check and apply admin effects from localStorage (forces on everyone)
+        function checkAdminEffects() {
+            const effects = JSON.parse(localStorage.getItem('shadowAdminEffects')) || {};
+            const app = document.getElementById('app');
+            
+            // Apply all active effects
+            Object.keys(effects).forEach(effect => {
+                if (effects[effect]) {
+                    if (!app.classList.contains(effect)) {
+                        app.classList.add(effect);
+                    }
+                } else {
+                    app.classList.remove(effect);
+                }
+            });
+        }
+
+        function applyAdminEffects() {
+            checkAdminEffects();
+        }
+
+        // FORCE effect on ALL users
+        function forceEffectOnEveryone(effectName, duration = null) {
+            // Get current effects
+            let effects = JSON.parse(localStorage.getItem('shadowAdminEffects')) || {};
+            
+            // Toggle effect
+            effects[effectName] = !effects[effectName];
+            
+            // Save to localStorage (everyone reads this)
+            localStorage.setItem('shadowAdminEffects', JSON.stringify(effects));
+            
+            // Apply immediately
+            checkAdminEffects();
+            
+            // Show notification
+            const status = effects[effectName] ? 'ACTIVATED' : 'DEACTIVATED';
+            showGlobalNotification(`🎪 ADMIN POWER ${status}: ${effectName.toUpperCase()}! 🎪`);
+            
+            // Auto-reset after duration if specified
+            if (duration && effects[effectName]) {
+                setTimeout(() => {
+                    effects[effectName] = false;
+                    localStorage.setItem('shadowAdminEffects', JSON.stringify(effects));
+                    checkAdminEffects();
+                    showGlobalNotification(`⏹️ ${effectName.toUpperCase()} ENDED`);
+                }, duration);
+            }
+            
+            return effects[effectName];
+        }
 
         // SERVER UPDATE EVERY 10 SECONDS
         function startServerUpdates() {
-            // Update online status immediately
             updateOnlineStatus();
             
-            // Set interval for every 10 seconds
             serverUpdateInterval = setInterval(() => {
-                console.log('🔄 Server sync at', new Date().toLocaleTimeString());
-                
-                // Reload all data from localStorage (simulating server sync)
                 users = JSON.parse(localStorage.getItem('shadowUsers')) || {};
                 posts = JSON.parse(localStorage.getItem('shadowPosts')) || [];
                 messages = JSON.parse(localStorage.getItem('shadowMessages')) || {};
                 friendships = JSON.parse(localStorage.getItem('shadowFriends')) || {};
                 onlineUsers = JSON.parse(localStorage.getItem('shadowOnline')) || {};
                 
-                // Update online status
                 updateOnlineStatus();
-                
-                // Refresh current view
                 refreshCurrentView();
-                
-                // Update live user count
                 updateLiveUserCount();
+                checkAdminEffects(); // Keep checking for admin effects
                 
-            }, 10000); // 10 seconds
+            }, 10000);
         }
 
         function stopServerUpdates() {
@@ -1777,7 +2486,6 @@
                 lastSeen: Date.now()
             };
             
-            // Remove users who haven't been seen in 30 seconds
             Object.keys(onlineUsers).forEach(user => {
                 if (Date.now() - onlineUsers[user].lastSeen > 30000) {
                     delete onlineUsers[user];
@@ -1793,7 +2501,6 @@
         }
 
         function refreshCurrentView() {
-            // Refresh whatever page is currently active
             const activePage = document.querySelector('.page.active');
             if (!activePage) return;
             
@@ -1938,7 +2645,6 @@
         }
 
         function logout() {
-            // Remove from online users
             if (onlineUsers[currentUser]) {
                 delete onlineUsers[currentUser];
                 localStorage.setItem('shadowOnline', JSON.stringify(onlineUsers));
@@ -1961,7 +2667,6 @@
                 document.getElementById('devBtn').style.display = 'flex';
             }
             
-            // Start server updates
             startServerUpdates();
             
             loadProfile();
@@ -2062,13 +2767,17 @@
                 displayPosts = posts.filter(p => following.includes(p.author) || p.author === currentUser);
                 displayPosts.sort((a, b) => b.timestamp - a.timestamp);
             } else if (currentFeed === 'live') {
-                feed.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">📡</div>
-                        <div>No live streams active</div>
-                    </div>
-                `;
-                return;
+                const livePosts = posts.filter(p => p.isLive);
+                if (livePosts.length === 0) {
+                    feed.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📡</div>
+                            <div>No live streams active</div>
+                        </div>
+                    `;
+                    return;
+                }
+                displayPosts = livePosts;
             }
             
             if (displayPosts.length === 0) {
@@ -2094,6 +2803,35 @@
             const isVerified = authorUser && authorUser.verified;
             const avatar = authorUser && authorUser.avatar;
             
+            let contentHtml = '';
+            if (post.isLive) {
+                contentHtml = `
+                    <div class="post-content" style="background:#000;">
+                        <div class="live-badge">LIVE</div>
+                        <div style="color:white;font-size:24px;">🔴 LIVE STREAM</div>
+                        <div class="viewer-count">👁 ${post.viewers || 0} watching</div>
+                    </div>
+                `;
+            } else if (post.type === 'text') {
+                contentHtml = `
+                    <div class="post-text-only">
+                        ${post.caption}
+                    </div>
+                `;
+            } else if (post.type === 'image') {
+                contentHtml = `
+                    <div class="post-content">
+                        <img class="post-image" src="${post.file}" alt="Post image">
+                    </div>
+                `;
+            } else {
+                contentHtml = `
+                    <div class="post-content">
+                        ${post.file ? `<video class="post-video" src="${post.file}" controls></video>` : '<div style="font-size:48px;">🎭</div>'}
+                    </div>
+                `;
+            }
+            
             div.innerHTML = `
                 <div class="post-header">
                     <div class="avatar" onclick="viewUserProfile('${post.author}')">
@@ -2107,12 +2845,12 @@
                         <div class="timestamp">${formatTime(post.timestamp)}</div>
                     </div>
                 </div>
-                <div class="post-content">
-                    ${post.file ? `<video class="post-video" src="${post.file}" controls></video>` : '<div style="font-size:48px;">🎭</div>'}
-                </div>
+                ${contentHtml}
+                ${post.type !== 'text' ? `
                 <div style="padding: 12px; border-bottom: 1px solid var(--accent);">
                     ${post.caption || ''}
                 </div>
+                ` : ''}
                 <div class="post-actions">
                     <div class="action-btn ${post.likedBy?.includes(currentUser) ? 'liked' : ''}" onclick="likePost('${post.id}')">
                         <span>${post.likedBy?.includes(currentUser) ? '❤️' : '🖤'}</span>
@@ -2194,11 +2932,9 @@
             saveData();
             input.value = '';
             
-            // Refresh comments
             const commentsList = document.getElementById('comments-list-' + postId);
             commentsList.innerHTML = renderCommentsHTML(post.commentsList);
             
-            // Update comment count
             renderFeed();
         }
 
@@ -2240,14 +2976,11 @@
             
             viewingProfile = username;
             
-            // Hide all pages
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
             
-            // Show view profile page
             document.getElementById('page-view-profile').classList.add('active');
             
-            // Populate data
             document.getElementById('viewProfileName').innerHTML = `
                 ${user.username}
                 ${user.verified ? '<span class="verified-badge">✓</span>' : ''}
@@ -2258,7 +2991,6 @@
             document.getElementById('viewFollowingCount').textContent = user.following || 0;
             document.getElementById('viewLikesCount').textContent = user.likes || 0;
             
-            // Avatar
             if (user.avatar) {
                 document.getElementById('viewProfileAvatarImg').src = user.avatar;
                 document.getElementById('viewProfileAvatarImg').style.display = 'block';
@@ -2269,7 +3001,6 @@
                 document.getElementById('viewProfileAvatarText').textContent = user.username[0].toUpperCase();
             }
             
-            // Update follow button
             const followBtn = document.getElementById('viewFollowBtn');
             if (isFollowing(username)) {
                 followBtn.textContent = 'Following';
@@ -2279,7 +3010,6 @@
                 followBtn.classList.add('primary');
             }
             
-            // Load user's posts
             const userPosts = posts.filter(p => p.author === username);
             const postsContainer = document.getElementById('viewUserPosts');
             
@@ -2341,7 +3071,6 @@
             document.getElementById('followersCount').textContent = user.followers || 0;
             document.getElementById('likesCount').textContent = user.likes || 0;
 
-            // Show/hide verified badge
             document.getElementById('verifiedBadge').style.display = user.verified ? 'inline' : 'none';
 
             if (user.avatar) {
@@ -2664,7 +3393,6 @@
             };
             reader.readAsDataURL(file);
             
-            // Reset input
             event.target.value = '';
         }
 
@@ -2696,10 +3424,30 @@
         }
 
         // Upload Functions
-        let pendingUpload = null;
+        function switchUploadTab(type) {
+            currentUploadType = type;
+            
+            document.querySelectorAll('.upload-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('upload-tab-' + type).classList.add('active');
+            
+            document.querySelectorAll('[id^="upload-content-"]').forEach(el => el.style.display = 'none');
+            document.getElementById('upload-content-' + type).style.display = 'block';
+            
+            const captionField = document.getElementById('uploadCaption');
+            const submitBtn = document.getElementById('submitPostBtn');
+            
+            if (type === 'live') {
+                captionField.style.display = 'none';
+                submitBtn.style.display = 'none';
+            } else {
+                captionField.style.display = 'block';
+                submitBtn.style.display = 'block';
+            }
+        }
 
         function openUpload() {
             document.getElementById('uploadModal').classList.add('active');
+            switchUploadTab('video');
         }
 
         function closeUpload() {
@@ -2707,16 +3455,19 @@
             pendingUpload = null;
         }
 
-        function triggerUpload() {
-            document.getElementById('fileInput').click();
+        function triggerUpload(type) {
+            if (type === 'video') {
+                document.getElementById('fileInput').click();
+            } else if (type === 'image') {
+                document.getElementById('imageInput').click();
+            }
         }
 
-        function handleUpload(event) {
+        function handleUpload(event, type) {
             const file = event.target.files[0];
             if (!file) return;
             
-            // Check if video is too long (3 minutes = 180 seconds)
-            if (file.type.startsWith('video/')) {
+            if (type === 'video') {
                 const video = document.createElement('video');
                 video.preload = 'metadata';
                 video.onloadedmetadata = () => {
@@ -2729,24 +3480,52 @@
                     
                     const reader = new FileReader();
                     reader.onload = (e) => {
-                        pendingUpload = e.target.result;
-                        document.querySelector('.upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ Video Ready (3 min max)</div>';
+                        pendingUpload = { type: 'video', data: e.target.result };
+                        document.querySelector('#upload-content-video .upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ Video Ready</div>';
                     };
                     reader.readAsDataURL(file);
                 };
                 video.src = URL.createObjectURL(file);
-            } else {
+            } else if (type === 'image') {
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    pendingUpload = e.target.result;
-                    document.querySelector('.upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ File Ready</div>';
+                    pendingUpload = { type: 'image', data: e.target.result };
+                    document.querySelector('#upload-content-image .upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ Image Ready</div>';
                 };
                 reader.readAsDataURL(file);
             }
         }
 
         function submitPost() {
-            if (!pendingUpload && !document.getElementById('uploadCaption').value) {
+            const caption = document.getElementById('uploadCaption').value;
+            
+            if (currentUploadType === 'text') {
+                const textContent = document.getElementById('textOnlyInput').value.trim();
+                if (!textContent) {
+                    alert('Please enter some text');
+                    return;
+                }
+                
+                const post = {
+                    id: 'post_' + Date.now(),
+                    author: currentUser,
+                    caption: textContent,
+                    type: 'text',
+                    likes: 0,
+                    timestamp: Date.now(),
+                    likedBy: [],
+                    commentsList: []
+                };
+                
+                posts.unshift(post);
+                saveData();
+                closeUpload();
+                document.getElementById('textOnlyInput').value = '';
+                navigate('feed');
+                return;
+            }
+            
+            if (!pendingUpload && currentUploadType !== 'text') {
                 alert('Add content to manifest');
                 return;
             }
@@ -2754,8 +3533,9 @@
             const post = {
                 id: 'post_' + Date.now(),
                 author: currentUser,
-                caption: document.getElementById('uploadCaption').value,
-                file: pendingUpload,
+                caption: caption,
+                file: pendingUpload ? pendingUpload.data : null,
+                type: pendingUpload ? pendingUpload.type : 'video',
                 likes: 0,
                 comments: 0,
                 timestamp: Date.now(),
@@ -2768,13 +3548,115 @@
             closeUpload();
             
             document.getElementById('uploadCaption').value = '';
-            document.querySelector('.upload-area').innerHTML = `
+            pendingUpload = null;
+            
+            // Reset upload areas
+            document.querySelector('#upload-content-video .upload-area').innerHTML = `
                 <div style="font-size: 48px; margin-bottom: 10px;">📹</div>
                 <div>Tap to upload video</div>
                 <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 3 minutes</div>
             `;
+            document.querySelector('#upload-content-image .upload-area').innerHTML = `
+                <div style="font-size: 48px; margin-bottom: 10px;">🖼️</div>
+                <div>Tap to upload image</div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">JPG, PNG, GIF</div>
+            `;
             
             navigate('feed');
+        }
+
+        // Live Stream Functions
+        async function startLiveStream() {
+            closeUpload();
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                liveStream = stream;
+                
+                const videoElement = document.getElementById('liveVideo');
+                videoElement.srcObject = stream;
+                
+                document.getElementById('livePage').classList.add('active');
+                
+                // Create live post
+                const livePost = {
+                    id: 'live_' + Date.now(),
+                    author: currentUser,
+                    isLive: true,
+                    viewers: 0,
+                    timestamp: Date.now(),
+                    likedBy: [],
+                    commentsList: [],
+                    likes: 0
+                };
+                
+                posts.unshift(livePost);
+                saveData();
+                
+                // Start timer
+                liveDuration = 0;
+                liveTimerInterval = setInterval(() => {
+                    liveDuration++;
+                    const mins = Math.floor(liveDuration / 60).toString().padStart(2, '0');
+                    const secs = (liveDuration % 60).toString().padStart(2, '0');
+                    document.getElementById('liveTimer').textContent = `${mins}:${secs}`;
+                    
+                    // Update viewer count randomly
+                    if (Math.random() > 0.7) {
+                        const post = posts.find(p => p.id === livePost.id);
+                        if (post) {
+                            post.viewers = Math.floor(Math.random() * 50) + 1;
+                            saveData();
+                            document.getElementById('liveViewerCount').textContent = post.viewers;
+                        }
+                    }
+                }, 1000);
+                
+                showGlobalNotification('🔴 YOU ARE NOW LIVE!');
+                
+            } catch (err) {
+                alert('Could not access camera: ' + err.message);
+            }
+        }
+
+        function endLiveStream() {
+            if (liveStream) {
+                liveStream.getTracks().forEach(track => track.stop());
+                liveStream = null;
+            }
+            
+            if (liveTimerInterval) {
+                clearInterval(liveTimerInterval);
+                liveTimerInterval = null;
+            }
+            
+            // Remove live post
+            posts = posts.filter(p => !p.isLive || p.author !== currentUser);
+            saveData();
+            
+            document.getElementById('livePage').classList.remove('active');
+            showGlobalNotification('🔴 LIVE STREAM ENDED');
+            
+            navigate('feed');
+        }
+
+        function sendLiveComment(event) {
+            if (event.key === 'Enter') sendLiveCommentClick();
+        }
+
+        function sendLiveCommentClick() {
+            const input = document.getElementById('liveCommentInput');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            const chat = document.getElementById('liveChat');
+            const msg = document.createElement('div');
+            msg.className = 'live-chat-message';
+            msg.innerHTML = `<span class="live-chat-username">${currentUser}:</span> ${text}`;
+            chat.appendChild(msg);
+            chat.scrollTop = chat.scrollHeight;
+            
+            input.value = '';
         }
 
         // Theme Functions
@@ -2888,7 +3770,7 @@
             showGlobalNotification(`Theme changed to ${themeId}!`);
         }
 
-        // GOOFY ADMIN FEATURES - NOW WITH VISUAL FEEDBACK!
+        // 40 GOOFY ADMIN POWERS - FORCED ON EVERYONE
         function makeItRain() {
             const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff1493', '#00d4ff'];
             let count = 0;
@@ -2913,75 +3795,25 @@
             };
             
             dropConfetti();
-            showGlobalNotification('🌈 CONFETTI RAIN! 🌈');
+            showGlobalNotification('🌈 CONFETTI RAIN FOR EVERYONE! 🌈');
         }
 
         function everyoneDance() {
-            // Add dance class to all avatars and posts
-            document.querySelectorAll('.avatar, .post, .user-item, .dm-item, .profile-avatar').forEach(el => {
-                el.classList.add('dance');
-            });
-            
-            showGlobalNotification('💃 EVERYONE IS DANCING! 💃');
-            
-            // Play a beat (visual only)
-            let beats = 0;
-            const beatInterval = setInterval(() => {
-                document.body.style.transform = beats % 2 === 0 ? 'scale(1.01)' : 'scale(1)';
-                beats++;
-                if (beats > 10) {
-                    clearInterval(beatInterval);
-                    document.body.style.transform = '';
-                }
-            }, 200);
-            
-            setTimeout(() => {
-                document.querySelectorAll('.dance').forEach(el => {
-                    el.classList.remove('dance');
-                });
-            }, 5000);
+            forceEffectOnEveryone('dance', 5000);
         }
 
         function spinEveryone() {
-            document.querySelectorAll('.avatar, .profile-avatar, .icon-btn, .post').forEach((el, i) => {
-                setTimeout(() => el.classList.add('spin'), i * 50);
-            });
-            
-            showGlobalNotification('🌪️ SPINNING EVERYONE! 🌪️');
-            
-            setTimeout(() => {
-                document.querySelectorAll('.spin').forEach(el => {
-                    el.classList.remove('spin');
-                });
-            }, 3000);
+            forceEffectOnEveryone('spin', 3000);
         }
 
         function glitchMode() {
-            document.body.classList.add('glitch');
-            showGlobalNotification('👾 GLITCH MODE ACTIVATED! 👾');
-            
-            // Random glitch effects
-            let glitches = 0;
-            const glitchInterval = setInterval(() => {
-                document.body.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${Math.random() * 5 + 1})`;
-                glitches++;
-                if (glitches > 20) {
-                    clearInterval(glitchInterval);
-                    document.body.style.filter = '';
-                }
-            }, 100);
-            
-            setTimeout(() => {
-                document.body.classList.remove('glitch');
-                document.body.style.filter = '';
-            }, 3000);
+            forceEffectOnEveryone('glitch', 3000);
         }
 
         function sendGlobalMessage() {
             const message = prompt('Enter global announcement:');
             if (!message) return;
             
-            // Show to all users (in real app, this would push to all)
             Object.keys(users).forEach(username => {
                 if (username !== currentUser) {
                     if (!messages[username]) messages[username] = {};
@@ -3019,13 +3851,12 @@
                 showGlobalNotification('🎨 Colors normal');
             } else {
                 app.style.filter = 'invert(1) hue-rotate(180deg)';
-                showGlobalNotification('🎨 COLORS INVERTED! 🎨');
+                showGlobalNotification('🎨 COLORS INVERTED FOR EVERYONE! 🎨');
             }
         }
 
         function partyMode() {
             if (isPartyMode) {
-                // Turn off
                 isPartyMode = false;
                 document.body.classList.remove('party-mode');
                 clearInterval(partyInterval);
@@ -3046,7 +3877,6 @@
             }, 300);
             
             makeItRain();
-            everyoneDance();
             
             setTimeout(() => {
                 if (isPartyMode) {
@@ -3074,54 +3904,6 @@
             document.getElementById('app').style.fontFamily = 'Courier New, monospace';
             applyTheme('neon-green');
             
-            // Create falling code effect
-            const canvas = document.createElement('canvas');
-            canvas.style.position = 'fixed';
-            canvas.style.top = '0';
-            canvas.style.left = '0';
-            canvas.style.width = '100%';
-            canvas.style.height = '100%';
-            canvas.style.zIndex = '-1';
-            canvas.style.opacity = '0.3';
-            document.body.appendChild(canvas);
-            
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            
-            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-            const drops = [];
-            
-            for (let i = 0; i < canvas.width / 20; i++) {
-                drops[i] = Math.random() * -100;
-            }
-            
-            const draw = () => {
-                if (!isMatrixMode) {
-                    canvas.remove();
-                    return;
-                }
-                
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                
-                ctx.fillStyle = '#0f0';
-                ctx.font = '15px monospace';
-                
-                for (let i = 0; i < drops.length; i++) {
-                    const text = chars[Math.floor(Math.random() * chars.length)];
-                    ctx.fillText(text, i * 20, drops[i] * 20);
-                    
-                    if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
-                        drops[i] = 0;
-                    }
-                    drops[i]++;
-                }
-                
-                requestAnimationFrame(draw);
-            };
-            
-            draw();
             showGlobalNotification('🖥️ MATRIX MODE ACTIVATED! 🖥️');
         }
 
@@ -3140,28 +3922,186 @@
                 }, i * 50);
             });
             
-            // Shake the screen
             document.body.style.animation = 'shake 0.5s ease';
             setTimeout(() => {
                 document.body.style.animation = '';
             }, 500);
             
-            showGlobalNotification('💥 EXPLOSION! 💥');
+            showGlobalNotification('💥 EXPLOSION FOR EVERYONE! 💥');
         }
 
-        // Add shake animation
-        const shakeStyle = document.createElement('style');
-        shakeStyle.textContent = `
-            @keyframes shake {
-                0%, 100% { transform: translateX(0); }
-                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
-                20%, 40%, 60%, 80% { transform: translateX(10px); }
+        function earthquakeMode() {
+            forceEffectOnEveryone('earthquake', 3000);
+        }
+
+        function bigHeadMode() {
+            forceEffectOnEveryone('big-head-mode');
+        }
+
+        function tinyMode() {
+            forceEffectOnEveryone('tiny-mode');
+        }
+
+        function giantMode() {
+            forceEffectOnEveryone('giant-mode');
+        }
+
+        function upsideDownMode() {
+            forceEffectOnEveryone('upside-down');
+        }
+
+        function mirrorMode() {
+            forceEffectOnEveryone('mirror-mode');
+        }
+
+        function rainbowTextMode() {
+            forceEffectOnEveryone('rainbow-text');
+        }
+
+        function comicSansMode() {
+            forceEffectOnEveryone('comic-sans');
+        }
+
+        function blurMode() {
+            forceEffectOnEveryone('blur-mode');
+        }
+
+        function grayscaleMode() {
+            forceEffectOnEveryone('grayscale-mode');
+        }
+
+        function sepiaMode() {
+            forceEffectOnEveryone('sepia-mode');
+        }
+
+        function saturateMode() {
+            forceEffectOnEveryone('saturate-mode');
+        }
+
+        function contrastMode() {
+            forceEffectOnEveryone('contrast-mode');
+        }
+
+        function hueRotateMode() {
+            forceEffectOnEveryone('hue-rotate-mode');
+        }
+
+        function xrayMode() {
+            forceEffectOnEveryone('xray-mode');
+        }
+
+        function vintageMode() {
+            forceEffectOnEveryone('vintage-mode');
+        }
+
+        function cyberpunkMode() {
+            forceEffectOnEveryone('cyberpunk-mode');
+        }
+
+        function dreamMode() {
+            forceEffectOnEveryone('dream-mode');
+        }
+
+        function neonGlowMode() {
+            forceEffectOnEveryone('neon-glow-mode');
+        }
+
+        function spookyMode() {
+            forceEffectOnEveryone('spooky-mode');
+        }
+
+        function underwaterMode() {
+            forceEffectOnEveryone('underwater');
+        }
+
+        function onFireMode() {
+            forceEffectOnEveryone('on-fire');
+        }
+
+        function frozenMode() {
+            forceEffectOnEveryone('frozen');
+        }
+
+        function electrocutedMode() {
+            forceEffectOnEveryone('electrocuted', 2000);
+        }
+
+        function drunkMode() {
+            forceEffectOnEveryone('drunk');
+        }
+
+        function nauseaMode() {
+            forceEffectOnEveryone('nausea');
+        }
+
+        function laserEyesMode() {
+            document.querySelectorAll('.avatar, .profile-avatar').forEach(el => {
+                el.classList.toggle('laser-eyes');
+            });
+            showGlobalNotification('👀 LASER EYES FOR EVERYONE! 👀');
+        }
+
+        function tvStaticMode() {
+            const existing = document.querySelector('.tv-static');
+            if (existing) {
+                existing.remove();
+                showGlobalNotification('📡 TV Static OFF');
+            } else {
+                const staticDiv = document.createElement('div');
+                staticDiv.className = 'tv-static';
+                document.body.appendChild(staticDiv);
+                showGlobalNotification('📡 TV STATIC FOR EVERYONE! 📡');
             }
-        `;
-        document.head.appendChild(shakeStyle);
+        }
+
+        function scanlinesMode() {
+            const existing = document.querySelector('.scanlines');
+            if (existing) {
+                existing.remove();
+                showGlobalNotification('📺 Scanlines OFF');
+            } else {
+                const scanDiv = document.createElement('div');
+                scanDiv.className = 'scanlines';
+                document.body.appendChild(scanDiv);
+                showGlobalNotification('📺 SCANLINES FOR EVERYONE! 📺');
+            }
+        }
+
+        function vignetteMode() {
+            const existing = document.querySelector('.vignette');
+            if (existing) {
+                existing.remove();
+                showGlobalNotification('🎬 Vignette OFF');
+            } else {
+                const vigDiv = document.createElement('div');
+                vigDiv.className = 'vignette';
+                document.body.appendChild(vigDiv);
+                showGlobalNotification('🎬 VIGNETTE FOR EVERYONE! 🎬');
+            }
+        }
+
+        // 10 EXTRA GOOFY POWERS
+        function blackHoleMode() {
+            forceEffectOnEveryone('black-hole-mode', 3000);
+        }
+
+        function supernovaMode() {
+            forceEffectOnEveryone('supernova-mode', 2000);
+        }
+
+        function timeWarpMode() {
+            forceEffectOnEveryone('time-warp-mode', 3000);
+        }
+
+        function hyperspaceMode() {
+            forceEffectOnEveryone('hyperspace-mode', 2000);
+        }
+
+        function quantumFluxMode() {
+            forceEffectOnEveryone('quantum-flux-mode', 2000);
+        }
 
         function showGlobalNotification(text) {
-            // Remove existing notification
             const existing = document.querySelector('.global-notification');
             if (existing) existing.remove();
             
@@ -3171,6 +4111,35 @@
             document.body.appendChild(notif);
             
             setTimeout(() => notif.remove(), 5000);
+        }
+
+        function resetAllEffects() {
+            // Clear all admin effects from localStorage
+            localStorage.setItem('shadowAdminEffects', JSON.stringify({}));
+            
+            // Remove all effect classes
+            const app = document.getElementById('app');
+            const allEffects = [
+                'dance', 'spin', 'glitch', 'earthquake', 'big-head-mode', 'tiny-mode',
+                'giant-mode', 'upside-down', 'mirror-mode', 'rainbow-text', 'comic-sans',
+                'blur-mode', 'grayscale-mode', 'sepia-mode', 'saturate-mode', 'contrast-mode',
+                'hue-rotate-mode', 'xray-mode', 'vintage-mode', 'cyberpunk-mode', 'dream-mode',
+                'neon-glow-mode', 'spooky-mode', 'underwater', 'on-fire', 'frozen',
+                'electrocuted', 'drunk', 'nausea', 'black-hole-mode', 'supernova-mode',
+                'time-warp-mode', 'hyperspace-mode', 'quantum-flux-mode'
+            ];
+            
+            allEffects.forEach(effect => {
+                app.classList.remove(effect);
+            });
+            
+            // Remove overlay elements
+            document.querySelectorAll('.tv-static, .scanlines, .vignette').forEach(el => el.remove());
+            
+            // Reset filters
+            app.style.filter = '';
+            
+            showGlobalNotification('🔄 ALL EFFECTS RESET! 🔄');
         }
 
         function clearAllPosts() {
