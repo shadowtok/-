@@ -291,6 +291,32 @@
         .header-icons {
             display: flex;
             gap: 15px;
+            align-items: center;
+        }
+
+        .live-user-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--secondary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid var(--accent);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
         }
 
         .icon-btn {
@@ -1161,12 +1187,19 @@
             border: 1px solid var(--accent);
         }
 
+        .message-image {
+            max-width: 200px;
+            border-radius: 12px;
+            margin-top: 5px;
+        }
+
         .chat-input-area {
             padding: 15px;
             background: var(--secondary);
             display: flex;
             gap: 10px;
             border-top: 1px solid var(--accent);
+            align-items: center;
         }
 
         .chat-input {
@@ -1182,6 +1215,25 @@
         .chat-input:focus {
             border-color: var(--neon-primary);
             box-shadow: 0 0 15px var(--glow);
+        }
+
+        .chat-image-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 20px;
+            border: 1px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .chat-image-btn:hover {
+            background: var(--neon-primary);
+            transform: scale(1.1);
         }
 
         /* Utility */
@@ -1221,6 +1273,7 @@
             background: #f00;
             animation: confetti-fall 3s linear forwards;
             z-index: 9999;
+            pointer-events: none;
         }
 
         @keyframes confetti-fall {
@@ -1254,12 +1307,48 @@
         }
 
         @keyframes glitch {
-            0% { transform: translate(0); }
-            20% { transform: translate(-2px, 2px); }
-            40% { transform: translate(-2px, -2px); }
-            60% { transform: translate(2px, 2px); }
-            80% { transform: translate(2px, -2px); }
-            100% { transform: translate(0); }
+            0% { transform: translate(0); filter: hue-rotate(0deg); }
+            20% { transform: translate(-2px, 2px); filter: hue-rotate(90deg); }
+            40% { transform: translate(-2px, -2px); filter: hue-rotate(180deg); }
+            60% { transform: translate(2px, 2px); filter: hue-rotate(270deg); }
+            80% { transform: translate(2px, -2px); filter: hue-rotate(180deg); }
+            100% { transform: translate(0); filter: hue-rotate(0deg); }
+        }
+
+        /* Party Mode */
+        .party-mode {
+            animation: party-bg 0.5s linear infinite;
+        }
+
+        @keyframes party-bg {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            50% { filter: hue-rotate(180deg) brightness(1.3); }
+            100% { filter: hue-rotate(360deg) brightness(1); }
+        }
+
+        /* Global Notification */
+        .global-notification {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            z-index: 1000;
+            animation: slideDown 0.5s ease, fadeOut 0.5s ease 4.5s forwards;
+            box-shadow: 0 0 30px var(--neon-primary);
+        }
+
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
         }
     </style>
 <base target="_blank">
@@ -1317,6 +1406,10 @@
             <div class="header">
                 <div class="header-title">⚫ SHADOWTOK</div>
                 <div class="header-icons">
+                    <div class="live-user-count" id="liveUserCount">
+                        <div class="live-dot"></div>
+                        <span id="onlineCount">1</span> online
+                    </div>
                     <div class="icon-btn" onclick="openDevPanel()" id="devBtn" style="display:none;">🔒</div>
                     <div class="icon-btn" onclick="openUpload()">+</div>
                     <div class="icon-btn" onclick="openSettings()">⚙️</div>
@@ -1523,7 +1616,7 @@
                 <div class="upload-area" onclick="triggerUpload()">
                     <div style="font-size: 48px; margin-bottom: 10px;">📹</div>
                     <div>Tap to upload video</div>
-                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 60s</div>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 3 minutes</div>
                 </div>
                 <input type="file" id="fileInput" accept="video/*" style="display:none;" onchange="handleUpload(event)">
                 <textarea class="dev-input" id="uploadCaption" placeholder="Whisper something..." rows="3" style="resize:none;"></textarea>
@@ -1545,8 +1638,10 @@
             <div class="chat-messages" id="chatMessages"></div>
             <div class="chat-input-area">
                 <input type="text" class="chat-input" id="chatInput" placeholder="Send a whisper..." onkeypress="sendMessage(event)">
+                <div class="chat-image-btn" onclick="sendImage()">📷</div>
                 <button class="btn neon-btn" style="width:auto;padding:12px 20px;" onclick="sendMessageClick()">Send</button>
             </div>
+            <input type="file" id="chatImageInput" accept="image/*" style="display:none;" onchange="handleChatImage(event)">
         </div>
 
         <!-- Dev Panel -->
@@ -1591,6 +1686,8 @@
                 <button class="dev-btn green" onclick="randomizeStats()">🎲 Randomize All Stats</button>
                 <button class="dev-btn purple" onclick="invertColors()">🎨 Invert Colors</button>
                 <button class="dev-btn orange" onclick="partyMode()">🎉 PARTY MODE</button>
+                <button class="dev-btn rainbow" onclick="matrixMode()">🖥️ Matrix Mode</button>
+                <button class="dev-btn" onclick="explodeEverything()">💥 EXPLODE EVERYTHING</button>
             </div>
 
             <div class="dev-section">
@@ -1609,12 +1706,16 @@
         let posts = JSON.parse(localStorage.getItem('shadowPosts')) || [];
         let messages = JSON.parse(localStorage.getItem('shadowMessages')) || {};
         let friendships = JSON.parse(localStorage.getItem('shadowFriends')) || {};
+        let onlineUsers = JSON.parse(localStorage.getItem('shadowOnline')) || {};
         let currentTheme = localStorage.getItem('shadowTheme') || 'midnight';
         let currentChat = null;
         let isDev = false;
         let currentFeed = 'forYou';
         let currentFriendTab = 'friends';
         let viewingProfile = null;
+        let serverUpdateInterval = null;
+        let isPartyMode = false;
+        let isMatrixMode = false;
 
         // Dev credentials
         const DEV_CREDENTIALS = {
@@ -1633,6 +1734,78 @@
                 showMainApp();
             }
         });
+
+        // SERVER UPDATE EVERY 10 SECONDS
+        function startServerUpdates() {
+            // Update online status immediately
+            updateOnlineStatus();
+            
+            // Set interval for every 10 seconds
+            serverUpdateInterval = setInterval(() => {
+                console.log('🔄 Server sync at', new Date().toLocaleTimeString());
+                
+                // Reload all data from localStorage (simulating server sync)
+                users = JSON.parse(localStorage.getItem('shadowUsers')) || {};
+                posts = JSON.parse(localStorage.getItem('shadowPosts')) || [];
+                messages = JSON.parse(localStorage.getItem('shadowMessages')) || {};
+                friendships = JSON.parse(localStorage.getItem('shadowFriends')) || {};
+                onlineUsers = JSON.parse(localStorage.getItem('shadowOnline')) || {};
+                
+                // Update online status
+                updateOnlineStatus();
+                
+                // Refresh current view
+                refreshCurrentView();
+                
+                // Update live user count
+                updateLiveUserCount();
+                
+            }, 10000); // 10 seconds
+        }
+
+        function stopServerUpdates() {
+            if (serverUpdateInterval) {
+                clearInterval(serverUpdateInterval);
+            }
+        }
+
+        function updateOnlineStatus() {
+            if (!currentUser) return;
+            
+            onlineUsers[currentUser] = {
+                username: currentUser,
+                lastSeen: Date.now()
+            };
+            
+            // Remove users who haven't been seen in 30 seconds
+            Object.keys(onlineUsers).forEach(user => {
+                if (Date.now() - onlineUsers[user].lastSeen > 30000) {
+                    delete onlineUsers[user];
+                }
+            });
+            
+            localStorage.setItem('shadowOnline', JSON.stringify(onlineUsers));
+        }
+
+        function updateLiveUserCount() {
+            const count = Object.keys(onlineUsers).length;
+            document.getElementById('onlineCount').textContent = count;
+        }
+
+        function refreshCurrentView() {
+            // Refresh whatever page is currently active
+            const activePage = document.querySelector('.page.active');
+            if (!activePage) return;
+            
+            const pageId = activePage.id;
+            
+            if (pageId === 'page-feed') renderFeed();
+            else if (pageId === 'page-search' && document.getElementById('searchInput').value) searchUsers();
+            else if (pageId === 'page-friends') renderFriends();
+            else if (pageId === 'page-dm') renderDMs();
+            else if (pageId === 'page-profile') loadProfile();
+            else if (pageId === 'page-view-profile' && viewingProfile) viewUserProfile(viewingProfile);
+        }
 
         // Auth Functions
         function showSignup() {
@@ -1765,6 +1938,13 @@
         }
 
         function logout() {
+            // Remove from online users
+            if (onlineUsers[currentUser]) {
+                delete onlineUsers[currentUser];
+                localStorage.setItem('shadowOnline', JSON.stringify(onlineUsers));
+            }
+            
+            stopServerUpdates();
             currentUser = null;
             isDev = false;
             localStorage.removeItem('shadowCurrentUser');
@@ -1781,9 +1961,13 @@
                 document.getElementById('devBtn').style.display = 'flex';
             }
             
+            // Start server updates
+            startServerUpdates();
+            
             loadProfile();
             renderFeed();
             renderThemes();
+            updateLiveUserCount();
         }
 
         function navigate(page) {
@@ -2408,7 +2592,7 @@
                             ${chatUser}
                             ${chatUserData && chatUserData.verified ? '<span class="verified-badge" style="font-size:10px;">✓</span>' : ''}
                         </div>
-                        <div class="dm-text">${lastMsg.text}</div>
+                        <div class="dm-text">${lastMsg.image ? '📷 Image' : lastMsg.text}</div>
                     </div>
                     <div class="dm-time">${formatTime(lastMsg.time)}</div>
                 `;
@@ -2436,7 +2620,16 @@
             chat.forEach(msg => {
                 const div = document.createElement('div');
                 div.className = `message ${msg.from === currentUser ? 'sent' : 'received'}`;
-                div.textContent = msg.text;
+                
+                if (msg.image) {
+                    div.innerHTML = `<img src="${msg.image}" class="message-image" onclick="window.open('${msg.image}', '_blank')">`;
+                    if (msg.text) {
+                        div.innerHTML += `<div style="margin-top:5px;">${msg.text}</div>`;
+                    }
+                } else {
+                    div.textContent = msg.text;
+                }
+                
                 container.appendChild(div);
             });
             
@@ -2452,6 +2645,30 @@
             const text = input.value.trim();
             if (!text || !currentChat) return;
             
+            sendChatMessage(text, null);
+            input.value = '';
+        }
+
+        function sendImage() {
+            document.getElementById('chatImageInput').click();
+        }
+
+        function handleChatImage(event) {
+            const file = event.target.files[0];
+            if (!file || !currentChat) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const caption = prompt('Add a caption (optional):') || '';
+                sendChatMessage(caption, e.target.result);
+            };
+            reader.readAsDataURL(file);
+            
+            // Reset input
+            event.target.value = '';
+        }
+
+        function sendChatMessage(text, image) {
             if (!messages[currentUser]) messages[currentUser] = {};
             if (!messages[currentUser][currentChat]) messages[currentUser][currentChat] = [];
             if (!messages[currentChat]) messages[currentChat] = {};
@@ -2459,6 +2676,7 @@
             
             const msg = {
                 text: text,
+                image: image,
                 from: currentUser,
                 time: Date.now()
             };
@@ -2467,7 +2685,6 @@
             messages[currentChat][currentUser].push(msg);
             
             saveData();
-            input.value = '';
             renderMessages();
             renderDMs();
         }
@@ -2496,11 +2713,33 @@
 
         function handleUpload(event) {
             const file = event.target.files[0];
-            if (file) {
+            if (!file) return;
+            
+            // Check if video is too long (3 minutes = 180 seconds)
+            if (file.type.startsWith('video/')) {
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                video.onloadedmetadata = () => {
+                    window.URL.revokeObjectURL(video.src);
+                    if (video.duration > 180) {
+                        alert('Video too long! Maximum is 3 minutes.');
+                        event.target.value = '';
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        pendingUpload = e.target.result;
+                        document.querySelector('.upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ Video Ready (3 min max)</div>';
+                    };
+                    reader.readAsDataURL(file);
+                };
+                video.src = URL.createObjectURL(file);
+            } else {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     pendingUpload = e.target.result;
-                    document.querySelector('.upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ Video Ready</div>';
+                    document.querySelector('.upload-area').innerHTML = '<div style="color:var(--neon-primary);text-shadow:0 0 10px var(--neon-primary);">✓ File Ready</div>';
                 };
                 reader.readAsDataURL(file);
             }
@@ -2532,7 +2771,7 @@
             document.querySelector('.upload-area').innerHTML = `
                 <div style="font-size: 48px; margin-bottom: 10px;">📹</div>
                 <div>Tap to upload video</div>
-                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 60s</div>
+                <div style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">MP4, MOV • Max 3 minutes</div>
             `;
             
             navigate('feed');
@@ -2609,7 +2848,7 @@
             if (users[username]) {
                 users[username].verified = true;
                 saveData();
-                alert(`${username} is now verified ✓`);
+                showGlobalNotification(`✓ ${username} is now verified!`);
                 if (username === currentUser) loadProfile();
             } else {
                 alert('User not found');
@@ -2621,7 +2860,7 @@
             if (users[username]) {
                 users[username].verified = false;
                 saveData();
-                alert(`${username} verification removed`);
+                showGlobalNotification(`${username} verification removed`);
                 if (username === currentUser) loadProfile();
             }
         }
@@ -2637,7 +2876,7 @@
                 if (!isNaN(following)) users[username].following = following;
                 if (!isNaN(likes)) users[username].likes = likes;
                 saveData();
-                alert(`Updated stats for ${username}`);
+                showGlobalNotification(`Stats updated for ${username}!`);
                 if (username === currentUser) loadProfile();
             } else {
                 alert('User not found');
@@ -2646,62 +2885,103 @@
 
         function forceTheme(themeId) {
             applyTheme(themeId);
-            alert(`Forced theme: ${themeId}`);
+            showGlobalNotification(`Theme changed to ${themeId}!`);
         }
 
-        // GOOFY ADMIN FEATURES
+        // GOOFY ADMIN FEATURES - NOW WITH VISUAL FEEDBACK!
         function makeItRain() {
-            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
-                    document.body.appendChild(confetti);
-                    setTimeout(() => confetti.remove(), 4000);
-                }, i * 50);
-            }
-            alert('🌈 CONFETTI RAIN ACTIVATED! 🌈');
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff1493', '#00d4ff'];
+            let count = 0;
+            const maxConfetti = 100;
+            
+            const dropConfetti = () => {
+                if (count >= maxConfetti) return;
+                
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+                count++;
+                setTimeout(dropConfetti, 30);
+            };
+            
+            dropConfetti();
+            showGlobalNotification('🌈 CONFETTI RAIN! 🌈');
         }
 
         function everyoneDance() {
-            document.querySelectorAll('.avatar, .post, .user-item, .dm-item').forEach(el => {
+            // Add dance class to all avatars and posts
+            document.querySelectorAll('.avatar, .post, .user-item, .dm-item, .profile-avatar').forEach(el => {
                 el.classList.add('dance');
             });
+            
+            showGlobalNotification('💃 EVERYONE IS DANCING! 💃');
+            
+            // Play a beat (visual only)
+            let beats = 0;
+            const beatInterval = setInterval(() => {
+                document.body.style.transform = beats % 2 === 0 ? 'scale(1.01)' : 'scale(1)';
+                beats++;
+                if (beats > 10) {
+                    clearInterval(beatInterval);
+                    document.body.style.transform = '';
+                }
+            }, 200);
+            
             setTimeout(() => {
                 document.querySelectorAll('.dance').forEach(el => {
                     el.classList.remove('dance');
                 });
             }, 5000);
-            alert('💃 EVERYONE IS DANCING! 💃');
         }
 
         function spinEveryone() {
-            document.querySelectorAll('.avatar, .profile-avatar, .icon-btn').forEach(el => {
-                el.classList.add('spin');
+            document.querySelectorAll('.avatar, .profile-avatar, .icon-btn, .post').forEach((el, i) => {
+                setTimeout(() => el.classList.add('spin'), i * 50);
             });
+            
+            showGlobalNotification('🌪️ SPINNING EVERYONE! 🌪️');
+            
             setTimeout(() => {
                 document.querySelectorAll('.spin').forEach(el => {
                     el.classList.remove('spin');
                 });
             }, 3000);
-            alert('🌪️ SPINNING EVERYONE! 🌪️');
         }
 
         function glitchMode() {
             document.body.classList.add('glitch');
+            showGlobalNotification('👾 GLITCH MODE ACTIVATED! 👾');
+            
+            // Random glitch effects
+            let glitches = 0;
+            const glitchInterval = setInterval(() => {
+                document.body.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${Math.random() * 5 + 1})`;
+                glitches++;
+                if (glitches > 20) {
+                    clearInterval(glitchInterval);
+                    document.body.style.filter = '';
+                }
+            }, 100);
+            
             setTimeout(() => {
                 document.body.classList.remove('glitch');
-            }, 2000);
-            alert('👾 GLITCH MODE ACTIVATED! 👾');
+                document.body.style.filter = '';
+            }, 3000);
         }
 
         function sendGlobalMessage() {
             const message = prompt('Enter global announcement:');
             if (!message) return;
             
+            // Show to all users (in real app, this would push to all)
             Object.keys(users).forEach(username => {
                 if (username !== currentUser) {
                     if (!messages[username]) messages[username] = {};
@@ -2716,42 +2996,181 @@
             });
             
             saveData();
-            alert('📢 Global message sent to all users!');
+            showGlobalNotification(`📢 GLOBAL: ${message}`);
         }
 
         function randomizeStats() {
             Object.keys(users).forEach(username => {
-                users[username].followers = Math.floor(Math.random() * 10000);
-                users[username].following = Math.floor(Math.random() * 1000);
-                users[username].likes = Math.floor(Math.random() * 50000);
+                users[username].followers = Math.floor(Math.random() * 9999);
+                users[username].following = Math.floor(Math.random() * 999);
+                users[username].likes = Math.floor(Math.random() * 99999);
             });
             saveData();
             loadProfile();
-            alert('🎲 All stats randomized! Chaos reigns!');
+            showGlobalNotification('🎲 ALL STATS RANDOMIZED! CHAOS REIGNS! 🎲');
         }
 
         function invertColors() {
             const app = document.getElementById('app');
-            app.style.filter = app.style.filter === 'invert(1)' ? 'invert(0)' : 'invert(1)';
-            alert('🎨 Colors inverted!');
+            const currentFilter = app.style.filter;
+            
+            if (currentFilter.includes('invert')) {
+                app.style.filter = '';
+                showGlobalNotification('🎨 Colors normal');
+            } else {
+                app.style.filter = 'invert(1) hue-rotate(180deg)';
+                showGlobalNotification('🎨 COLORS INVERTED! 🎨');
+            }
         }
 
         function partyMode() {
-            makeItRain();
-            everyoneDance();
+            if (isPartyMode) {
+                // Turn off
+                isPartyMode = false;
+                document.body.classList.remove('party-mode');
+                clearInterval(partyInterval);
+                applyTheme('midnight');
+                showGlobalNotification('Party mode OFF');
+                return;
+            }
+            
+            isPartyMode = true;
+            document.body.classList.add('party-mode');
             
             const themes = ['neon-red', 'neon-blue', 'neon-green', 'neon-purple', 'neon-pink', 'neon-cyan', 'neon-yellow', 'neon-orange'];
             let i = 0;
-            const interval = setInterval(() => {
+            
+            window.partyInterval = setInterval(() => {
                 applyTheme(themes[i % themes.length]);
                 i++;
-                if (i > 20) {
-                    clearInterval(interval);
-                    applyTheme('midnight');
-                }
-            }, 200);
+            }, 300);
             
-            alert('🎉 PARTY MODE ACTIVATED! 🎉');
+            makeItRain();
+            everyoneDance();
+            
+            setTimeout(() => {
+                if (isPartyMode) {
+                    clearInterval(window.partyInterval);
+                    document.body.classList.remove('party-mode');
+                    applyTheme('midnight');
+                    isPartyMode = false;
+                }
+            }, 10000);
+            
+            showGlobalNotification('🎉 PARTY MODE FOR 10 SECONDS! 🎉');
+        }
+
+        function matrixMode() {
+            if (isMatrixMode) {
+                isMatrixMode = false;
+                document.body.style.background = '';
+                document.getElementById('app').style.fontFamily = '';
+                showGlobalNotification('Matrix mode OFF');
+                return;
+            }
+            
+            isMatrixMode = true;
+            document.body.style.background = '#000';
+            document.getElementById('app').style.fontFamily = 'Courier New, monospace';
+            applyTheme('neon-green');
+            
+            // Create falling code effect
+            const canvas = document.createElement('canvas');
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            canvas.style.zIndex = '-1';
+            canvas.style.opacity = '0.3';
+            document.body.appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            const drops = [];
+            
+            for (let i = 0; i < canvas.width / 20; i++) {
+                drops[i] = Math.random() * -100;
+            }
+            
+            const draw = () => {
+                if (!isMatrixMode) {
+                    canvas.remove();
+                    return;
+                }
+                
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#0f0';
+                ctx.font = '15px monospace';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * 20, drops[i] * 20);
+                    
+                    if (drops[i] * 20 > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+                
+                requestAnimationFrame(draw);
+            };
+            
+            draw();
+            showGlobalNotification('🖥️ MATRIX MODE ACTIVATED! 🖥️');
+        }
+
+        function explodeEverything() {
+            const elements = document.querySelectorAll('.post, .user-item, .dm-item, .avatar');
+            
+            elements.forEach((el, i) => {
+                setTimeout(() => {
+                    el.style.transform = 'scale(1.5) rotate(' + (Math.random() * 360) + 'deg)';
+                    el.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        el.style.transform = '';
+                        el.style.opacity = '1';
+                    }, 500);
+                }, i * 50);
+            });
+            
+            // Shake the screen
+            document.body.style.animation = 'shake 0.5s ease';
+            setTimeout(() => {
+                document.body.style.animation = '';
+            }, 500);
+            
+            showGlobalNotification('💥 EXPLOSION! 💥');
+        }
+
+        // Add shake animation
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        function showGlobalNotification(text) {
+            // Remove existing notification
+            const existing = document.querySelector('.global-notification');
+            if (existing) existing.remove();
+            
+            const notif = document.createElement('div');
+            notif.className = 'global-notification';
+            notif.textContent = text;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.remove(), 5000);
         }
 
         function clearAllPosts() {
@@ -2759,13 +3178,13 @@
                 posts = [];
                 saveData();
                 renderFeed();
-                alert('All posts purged');
+                showGlobalNotification('All posts purged 💥');
             }
         }
 
         function refreshFeed() {
             renderFeed();
-            console.log('Feed refreshed');
+            showGlobalNotification('Feed refreshed 🔄');
         }
 
         function backupData() {
@@ -2778,6 +3197,7 @@
             a.href = url;
             a.download = `shadowtok_backup_${Date.now()}.json`;
             a.click();
+            showGlobalNotification('Backup downloaded 💾');
         }
 
         function clearAllData() {
