@@ -1262,6 +1262,7 @@
             100% { transform: translate(0); }
         }
     </style>
+<base target="_blank">
 </head>
 <body>
     <div id="app" class="theme-midnight">
